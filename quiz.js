@@ -1,14 +1,18 @@
 // 診断の進行係。いま何問目か、どの答えを選んだかを覚えて、画面を切り替える。
 // 質問文・選択肢・文章は data.js から読みます。
 // 答えはこのファイルの変数に入れるだけです。保存も送信もしないので、
-// ページを閉じたり再読み込みしたりすると消えます。
+// ページを閉じたり再読み込みしたりすると消えます(URLにも答えは入れません)。
+//
+// 「戻る」の仕組み:
+// 画面を進めるたびに、ブラウザの履歴に「いまどの画面か」の目印(state)を1つ足します。
+// ブラウザやスマホの「戻る」が押されると、その目印の画面をもう一度表示します。
 
 // 選んだ答え。answers[0] が Q1、answers[1] が Q2、answers[2] が Q3。
 // まだ選んでいない質問は null。
 let answers = [null, null, null];
 
-// いま表示している質問の番号(0 = Q1)
-let currentIndex = 0;
+const msg = SALON_DATA.messages;
+const totalQuestions = SALON_DATA.questions.length;
 
 const screens = {
   top: document.getElementById("screen-top"),
@@ -16,6 +20,20 @@ const screens = {
   result: document.getElementById("screen-result"),
   consult: document.getElementById("screen-consult"),
 };
+
+// 各画面の見出し(画面を切り替えたとき、ここにフォーカスを移す)
+const headings = {
+  top: document.getElementById("top-title"),
+  question: document.getElementById("question-text"),
+  result: document.getElementById("result-menu-name"),
+  consult: document.getElementById("consult-heading"),
+};
+
+function formatNumber(n) {
+  return n.toLocaleString("ja-JP");
+}
+
+// ---------- 画面の表示(履歴には触らない) ----------
 
 // 指定した画面だけを表示し、ほかは隠す
 function showScreen(name) {
@@ -25,14 +43,23 @@ function showScreen(name) {
 }
 
 // 質問を1問分、画面に表示する(3問とも同じ処理)
-function showQuestion(index) {
-  currentIndex = index;
+function renderQuestion(index) {
   const question = SALON_DATA.questions[index];
-  const total = SALON_DATA.questions.length;
 
   document.getElementById("progress").textContent =
-    "質問 " + (index + 1) + " / " + total;
+    "質問 " + (index + 1) + " / " + totalQuestions;
   document.getElementById("question-text").textContent = question.text;
+
+  // 進み具合の線(答える質問の番号まで色を付ける)
+  const bar = document.getElementById("progress-bar");
+  bar.innerHTML = "";
+  for (let i = 0; i < totalQuestions; i++) {
+    const seg = document.createElement("span");
+    if (i <= index) {
+      seg.className = "done";
+    }
+    bar.appendChild(seg);
+  }
 
   // 確認項目(Q3だけが持っている)
   const checkList = document.getElementById("check-items");
@@ -57,7 +84,7 @@ function showQuestion(index) {
     button.className = "btn btn-choice";
     button.textContent = choice.label;
 
-    // 前に選んだ答えなら目立たせる(色+「✓ 選択中」の文字)
+    // 前に選んだ答えなら目立たせる(色+太い枠+「✓ 選択中」の文字)
     if (answers[index] === choice) {
       button.classList.add("selected");
       button.textContent = "✓ 選択中: " + choice.label;
@@ -65,10 +92,11 @@ function showQuestion(index) {
 
     button.addEventListener("click", function () {
       answers[index] = choice; // 答えを上書きして覚える
-      if (index + 1 < total) {
-        showQuestion(index + 1);
+      if (index + 1 < totalQuestions) {
+        navigate({ screen: "question", index: index + 1 });
       } else {
-        showEnd();
+        // 3問目のあと: diagnosis.js に計算させて、結果か相談案内へ
+        navigate({ screen: diagnose(answers).type });
       }
     });
     choicesBox.appendChild(button);
@@ -77,23 +105,7 @@ function showQuestion(index) {
   showScreen("question");
 }
 
-// 3問目のあと: diagnosis.js に計算させて、結果か相談案内を表示する
-function showEnd() {
-  const result = diagnose(answers);
-  if (result.type === "consult") {
-    showScreen("consult");
-  } else {
-    showResult(result);
-  }
-}
-
-function formatNumber(n) {
-  return n.toLocaleString("ja-JP");
-}
-
-function showResult(result) {
-  const msg = SALON_DATA.messages;
-
+function renderResult(result) {
   document.getElementById("result-menu-name").textContent = result.menu.name;
   document.getElementById("result-option").textContent =
     result.option.id === "none" ? msg.noOption : result.option.name;
@@ -122,34 +134,89 @@ function showResult(result) {
   showScreen("result");
 }
 
-// 「戻る」: Q1ならトップへ、Q2・Q3なら1つ前の質問へ
-function goBack() {
-  if (currentIndex === 0) {
-    showScreen("top");
+// state(履歴の目印)に書かれた画面を表示する。moveFocus が true なら、
+// ページの先頭へ戻して、見出しにフォーカスを移す。
+function render(state, moveFocus) {
+  if (state.screen === "question") {
+    renderQuestion(state.index);
+  } else if (state.screen === "result") {
+    renderResult(diagnose(answers));
   } else {
-    showQuestion(currentIndex - 1);
+    showScreen(state.screen); // "top" または "consult"
+  }
+
+  if (moveFocus) {
+    window.scrollTo(0, 0);
+    headings[state.screen].focus({ preventScroll: true });
   }
 }
+
+// ---------- 履歴(ブラウザの戻る)との連携 ----------
+
+// 答えがそろっていない画面は表示できないので、トップに直す。
+// (ページを再読み込みして答えが消えたあとに戻ったときなどの守り)
+function sanitize(state) {
+  if (!state || !screens[state.screen]) {
+    return { screen: "top" };
+  }
+  if (state.screen === "question") {
+    const index = state.index;
+    if (!Number.isInteger(index) || index < 0 || index >= totalQuestions) {
+      return { screen: "top" };
+    }
+    for (let i = 0; i < index; i++) {
+      if (answers[i] === null) {
+        return { screen: "top" };
+      }
+    }
+  }
+  if (state.screen === "result" || state.screen === "consult") {
+    if (answers.some(function (a) { return a === null; })) {
+      return { screen: "top" };
+    }
+    // 答えを選び直したあとなど、画面の種類が変わっていたら合わせる
+    return { screen: diagnose(answers).type };
+  }
+  return state;
+}
+
+// 新しい画面へ進む: 履歴に目印を足してから表示する
+function navigate(state) {
+  history.pushState(state, "");
+  render(state, true);
+}
+
+// ブラウザ・スマホの「戻る」「進む」
+window.addEventListener("popstate", function (event) {
+  const safe = sanitize(event.state);
+  if (safe !== event.state) {
+    history.replaceState(safe, "");
+  }
+  render(safe, true);
+});
+
+// ---------- ボタンの動作 ----------
 
 // 答えを全部消して、Q1から始める
 function startOver() {
   answers = [null, null, null];
-  showQuestion(0);
+  navigate({ screen: "question", index: 0 });
 }
 
-// 最初に文章を入れて、ボタンの動作を設定する
-document.getElementById("salon-name").textContent = SALON_DATA.salon.name;
-document.getElementById("page-title").textContent = SALON_DATA.messages.topTitle;
-document.getElementById("top-lead").textContent = SALON_DATA.messages.topLead;
-document.getElementById("start-button").textContent = SALON_DATA.messages.startButton;
-document.getElementById("menu-link").textContent = SALON_DATA.messages.menuLink;
-document.getElementById("footer-text").textContent = SALON_DATA.messages.footer;
+// 画面内の「戻る」は、ブラウザの「戻る」と同じ動きにそろえる
+function goBack() {
+  history.back();
+}
 
-// 「診断をはじめる」は、前の答えが残っていれば消してから始める
-document.getElementById("start-button").addEventListener("click", startOver);
-document.getElementById("back-button").addEventListener("click", goBack);
-// 結果画面・相談案内画面の文章とボタン
-const msg = SALON_DATA.messages;
+// ---------- 最初の準備 ----------
+
+document.getElementById("salon-name").textContent = SALON_DATA.salon.name;
+document.getElementById("top-title").textContent = msg.topTitle;
+document.getElementById("top-lead").textContent = msg.topLead;
+document.getElementById("start-button").textContent = msg.startButton;
+document.getElementById("menu-link").textContent = msg.menuLink;
+document.getElementById("footer-text").textContent = msg.footer;
+
 document.getElementById("result-heading").textContent = msg.resultHeading;
 document.getElementById("label-option").textContent = msg.optionLabel;
 document.getElementById("label-time").textContent = msg.timeLabel;
@@ -165,14 +232,15 @@ document.getElementById("consult-link").textContent = msg.consultButton;
 document.getElementById("consult-back-button").textContent = msg.backButton;
 document.getElementById("consult-top-button").textContent = msg.toTopButton;
 
-function backToLastQuestion() {
-  showQuestion(SALON_DATA.questions.length - 1);
-}
-document.getElementById("result-back-button").addEventListener("click", backToLastQuestion);
-document.getElementById("consult-back-button").addEventListener("click", backToLastQuestion);
+document.getElementById("start-button").addEventListener("click", startOver);
+document.getElementById("back-button").addEventListener("click", goBack);
+document.getElementById("result-back-button").addEventListener("click", goBack);
+document.getElementById("consult-back-button").addEventListener("click", goBack);
 document.getElementById("result-retry-button").addEventListener("click", startOver);
 document.getElementById("consult-top-button").addEventListener("click", function () {
-  showScreen("top");
+  navigate({ screen: "top" });
 });
 
-showScreen("top");
+// 最初はトップ。いまの履歴の目印をトップとして登録する
+history.replaceState({ screen: "top" }, "");
+render({ screen: "top" }, false);

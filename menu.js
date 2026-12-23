@@ -20,9 +20,10 @@ function createCard(title, detail, notes) {
   p.textContent = detail;
   li.appendChild(p);
 
-  notes.forEach(function (text) {
+  notes.forEach(function (text, i) {
     const note = document.createElement("p");
-    note.className = "card-note";
+    // 1つ目(説明文)は普通に、2つ目以降(初回限定の案内)は注意書きの見た目にする
+    note.className = i === 0 ? "card-note" : "card-note card-note-notice";
     note.textContent = text;
     li.appendChild(note);
   });

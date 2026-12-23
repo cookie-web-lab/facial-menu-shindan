@@ -3,28 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
   <title>メニュー一覧 | private esthe salon hiyori</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <p id="salon-name" class="salon-name"></p>
-    <h1>メニュー一覧</h1>
   </header>
 
   <main>
+    <span class="gold-rule" aria-hidden="true"></span>
+    <h1 class="screen-title">メニュー一覧</h1>
+
     <section>
-      <h2>フェイシャルメニュー</h2>
+      <h2 class="section-title">フェイシャルメニュー</h2>
       <ul id="menu-list" class="card-list"></ul>
     </section>
 
     <section>
-      <h2>オプション</h2>
+      <h2 class="section-title">オプション</h2>
       <ul id="option-list" class="card-list"></ul>
     </section>
-  </main>
 
-  <p class="back-link-box"><a class="text-link" href="index.html">トップへ戻る</a></p>
+    <div class="actions">
+      <a class="btn btn-secondary" href="index.html">トップへ戻る</a>
+    </div>
+  </main>
 
   <footer class="site-footer">
     <p id="footer-text"></p>
