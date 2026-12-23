@@ -29,14 +29,35 @@
       <button id="back-button" type="button" class="btn btn-secondary">戻る</button>
     </section>
 
-    <!-- 画面3: 仮の終了画面(段階3で結果画面に置き換える) -->
-    <section id="screen-temp-end" class="screen" hidden>
-      <h2>診断の答えを受け取りました</h2>
-      <p class="lead">結果の表示は、次の段階で作ります。いまは選んだ答えだけを表示しています。</p>
-      <ul id="answer-list" class="answer-list"></ul>
-      <button id="temp-back-button" type="button" class="btn btn-secondary">前の質問に戻る</button>
-      <button id="retry-button" type="button" class="btn btn-primary">もう一度診断する</button>
-      <button id="to-top-button" type="button" class="btn btn-secondary">トップへ戻る</button>
+    <!-- 画面3: 診断結果 -->
+    <section id="screen-result" class="screen" hidden>
+      <p id="result-heading" class="progress"></p>
+      <h2 id="result-menu-name"></h2>
+      <dl class="result-card">
+        <dt id="label-option"></dt>
+        <dd id="result-option"></dd>
+        <dt id="label-time"></dt>
+        <dd id="result-time"></dd>
+        <dt id="label-price"></dt>
+        <dd id="result-price" class="result-price"></dd>
+      </dl>
+      <p id="result-eye-note" class="notice" hidden></p>
+      <p id="result-reason"></p>
+      <p id="result-first-time" class="notice" hidden></p>
+      <p id="result-disclaimer" class="disclaimer"></p>
+      <a id="result-reserve-link" class="btn btn-primary btn-link" href="reserve.html"></a>
+      <a id="result-menu-link" class="btn btn-secondary btn-link" href="menu.html"></a>
+      <button id="result-back-button" type="button" class="btn btn-secondary"></button>
+      <button id="result-retry-button" type="button" class="btn btn-secondary"></button>
+    </section>
+
+    <!-- 画面4: 相談案内(メニューは出さない) -->
+    <section id="screen-consult" class="screen" hidden>
+      <h2 id="consult-heading"></h2>
+      <p id="consult-text" class="notice"></p>
+      <a id="consult-link" class="btn btn-primary btn-link" href="reserve.html"></a>
+      <button id="consult-back-button" type="button" class="btn btn-secondary"></button>
+      <button id="consult-top-button" type="button" class="btn btn-secondary"></button>
     </section>
   </main>
 
@@ -45,6 +66,7 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="diagnosis.js"></script>
   <script src="quiz.js"></script>
 </body>
 </html>

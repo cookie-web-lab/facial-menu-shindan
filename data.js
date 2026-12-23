@@ -58,7 +58,12 @@ const SALON_DATA = {
         { label: "毛穴の黒ずみ・ざらつき", menuId: "pore" },
         { label: "乾燥・くすみ", menuId: "basic" },
         { label: "顔のむくみ・すっきりしたい", menuId: "lift" },
-        { label: "まだ決められない", menuId: "basic" },
+        {
+          label: "まだ決められない",
+          menuId: "basic",
+          // この選択肢のときだけ、メニューの reason の代わりに使う理由文
+          reason: "初めてで迷っている方にも選びやすい、基本のコースです",
+        },
       ],
     },
     {
@@ -96,6 +101,20 @@ const SALON_DATA = {
     topLead: "3つの質問に答えるだけで、あなたに合うメニューが分かります。",
     startButton: "診断をはじめる",
     menuLink: "メニュー一覧を見る",
+    resultHeading: "あなたにおすすめのメニュー",
+    optionLabel: "選んだオプション",
+    noOption: "オプションなし",
+    timeLabel: "時間",
+    totalPriceLabel: "合計料金（税込）",
+    reserveButton: "予約・相談へ進む",
+    consultHeading: "ご予約の前にご相談ください",
+    consultButton: "サロンに相談する",
+    backButton: "前の質問に戻る",
+    retryButton: "もう一度診断する",
+    toTopButton: "トップへ戻る",
+    reserveTitle: "見本のため予約はできません",
+    reserveText:
+      "これは制作見本のため、実際の予約・相談は受け付けていません。",
     consultNotice:
       "お肌や体調に合わせてご案内したいため、ご予約の前にサロンへご相談ください。皮膚科に通院中の方や治療中の方は、先に医師にご確認ください。",
     resultDisclaimer:

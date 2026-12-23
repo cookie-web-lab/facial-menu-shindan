@@ -13,7 +13,8 @@ let currentIndex = 0;
 const screens = {
   top: document.getElementById("screen-top"),
   question: document.getElementById("screen-question"),
-  end: document.getElementById("screen-temp-end"),
+  result: document.getElementById("screen-result"),
+  consult: document.getElementById("screen-consult"),
 };
 
 // 指定した画面だけを表示し、ほかは隠す
@@ -67,7 +68,7 @@ function showQuestion(index) {
       if (index + 1 < total) {
         showQuestion(index + 1);
       } else {
-        showTempEnd();
+        showEnd();
       }
     });
     choicesBox.appendChild(button);
@@ -76,16 +77,49 @@ function showQuestion(index) {
   showScreen("question");
 }
 
-// 仮の終了画面(段階3で結果画面に置き換える)
-function showTempEnd() {
-  const list = document.getElementById("answer-list");
-  list.innerHTML = "";
-  SALON_DATA.questions.forEach(function (question, i) {
-    const li = document.createElement("li");
-    li.textContent = "Q" + (i + 1) + ": " + answers[i].label;
-    list.appendChild(li);
-  });
-  showScreen("end");
+// 3問目のあと: diagnosis.js に計算させて、結果か相談案内を表示する
+function showEnd() {
+  const result = diagnose(answers);
+  if (result.type === "consult") {
+    showScreen("consult");
+  } else {
+    showResult(result);
+  }
+}
+
+function formatNumber(n) {
+  return n.toLocaleString("ja-JP");
+}
+
+function showResult(result) {
+  const msg = SALON_DATA.messages;
+
+  document.getElementById("result-menu-name").textContent = result.menu.name;
+  document.getElementById("result-option").textContent =
+    result.option.id === "none" ? msg.noOption : result.option.name;
+  document.getElementById("result-time").textContent = result.totalMinutes + "分";
+  document.getElementById("result-price").textContent =
+    formatNumber(result.totalPrice) + "円";
+  document.getElementById("result-reason").textContent = result.reason;
+
+  // 目元集中パックのときだけ、時間についての補足を出す
+  const eyeNote = document.getElementById("result-eye-note");
+  eyeNote.textContent = msg.eyePackNote;
+  eyeNote.hidden = !result.showEyePackNote;
+
+  // 初回限定価格があるメニューだけ、案内を出す
+  const firstTime = document.getElementById("result-first-time");
+  if (result.firstTimePrice !== null) {
+    firstTime.textContent = msg.firstTimeNotice.replace(
+      "{price}",
+      formatNumber(result.firstTimePrice)
+    );
+    firstTime.hidden = false;
+  } else {
+    firstTime.hidden = true;
+  }
+
+  showScreen("result");
 }
 
 // 「戻る」: Q1ならトップへ、Q2・Q3なら1つ前の質問へ
@@ -114,11 +148,30 @@ document.getElementById("footer-text").textContent = SALON_DATA.messages.footer;
 // 「診断をはじめる」は、前の答えが残っていれば消してから始める
 document.getElementById("start-button").addEventListener("click", startOver);
 document.getElementById("back-button").addEventListener("click", goBack);
-document.getElementById("temp-back-button").addEventListener("click", function () {
+// 結果画面・相談案内画面の文章とボタン
+const msg = SALON_DATA.messages;
+document.getElementById("result-heading").textContent = msg.resultHeading;
+document.getElementById("label-option").textContent = msg.optionLabel;
+document.getElementById("label-time").textContent = msg.timeLabel;
+document.getElementById("label-price").textContent = msg.totalPriceLabel;
+document.getElementById("result-disclaimer").textContent = msg.resultDisclaimer;
+document.getElementById("result-reserve-link").textContent = msg.reserveButton;
+document.getElementById("result-menu-link").textContent = msg.menuLink;
+document.getElementById("result-back-button").textContent = msg.backButton;
+document.getElementById("result-retry-button").textContent = msg.retryButton;
+document.getElementById("consult-heading").textContent = msg.consultHeading;
+document.getElementById("consult-text").textContent = msg.consultNotice;
+document.getElementById("consult-link").textContent = msg.consultButton;
+document.getElementById("consult-back-button").textContent = msg.backButton;
+document.getElementById("consult-top-button").textContent = msg.toTopButton;
+
+function backToLastQuestion() {
   showQuestion(SALON_DATA.questions.length - 1);
-});
-document.getElementById("retry-button").addEventListener("click", startOver);
-document.getElementById("to-top-button").addEventListener("click", function () {
+}
+document.getElementById("result-back-button").addEventListener("click", backToLastQuestion);
+document.getElementById("consult-back-button").addEventListener("click", backToLastQuestion);
+document.getElementById("result-retry-button").addEventListener("click", startOver);
+document.getElementById("consult-top-button").addEventListener("click", function () {
   showScreen("top");
 });
 

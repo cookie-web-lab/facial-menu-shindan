@@ -172,3 +172,54 @@ h2 {
   margin: 0 auto;
   padding: 0 16px;
 }
+
+/* ---- 段階3: 結果・相談案内・予約ページ ---- */
+
+.btn-link {
+  text-align: center;
+  text-decoration: none;
+  line-height: 28px;
+}
+
+.result-card {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: var(--soft);
+  border: 1px solid #d5e4da;
+  border-radius: 10px;
+}
+
+.result-card dt {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.result-card dt:first-child {
+  margin-top: 0;
+}
+
+.result-card dd {
+  margin: 0;
+}
+
+.result-price {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: #fffaf0;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+.disclaimer {
+  margin: 16px 0 20px;
+  font-size: 16px;
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
+}

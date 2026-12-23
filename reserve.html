@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>見本のため予約はできません | private esthe salon hiyori</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p id="salon-name" class="salon-name"></p>
+    <h1 id="reserve-title"></h1>
+  </header>
+
+  <main>
+    <p id="reserve-text" class="lead"></p>
+    <a class="btn btn-primary btn-link" href="index.html" id="to-top-link"></a>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-text"></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    document.getElementById("salon-name").textContent = SALON_DATA.salon.name;
+    document.getElementById("reserve-title").textContent = SALON_DATA.messages.reserveTitle;
+    document.getElementById("reserve-text").textContent = SALON_DATA.messages.reserveText;
+    document.getElementById("to-top-link").textContent = SALON_DATA.messages.toTopButton;
+    document.getElementById("footer-text").textContent = SALON_DATA.messages.footer;
+  </script>
+</body>
+</html>
