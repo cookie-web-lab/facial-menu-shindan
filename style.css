@@ -89,3 +89,86 @@ h2 {
 .site-footer p {
   margin: 0;
 }
+
+/* ---- 段階2: トップ・質問画面 ---- */
+
+.screen[hidden],
+[hidden] {
+  display: none;
+}
+
+.lead {
+  margin: 8px 0 20px;
+}
+
+/* ボタン共通(高さ48px、文字16px以上) */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 12px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--green);
+  border: 2px solid var(--green);
+}
+
+.btn-secondary {
+  color: var(--green);
+  background: #fff;
+  border: 2px solid var(--green);
+}
+
+.btn-choice {
+  color: var(--text);
+  background: var(--soft);
+  border: 2px solid #b9d0c2;
+  text-align: left;
+}
+
+/* 選択中: 色+太い枠+文字の「✓ 選択中」で示す */
+.btn-choice.selected {
+  font-weight: bold;
+  background: #e3f0e8;
+  border: 3px solid var(--green);
+}
+
+.text-link {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--green);
+}
+
+.progress {
+  margin: 0;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.check-items {
+  margin: 0 0 16px;
+  padding: 12px 16px 12px 32px;
+  background: #fffaf0;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+.answer-list {
+  margin: 0 0 20px;
+  padding-left: 24px;
+}
+
+.back-link-box {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フェイシャルメニュー診断 | private esthe salon hiyori</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p id="salon-name" class="salon-name"></p>
+    <h1 id="page-title"></h1>
+  </header>
+
+  <main>
+    <!-- 画面1: トップ -->
+    <section id="screen-top" class="screen">
+      <p id="top-lead" class="lead"></p>
+      <button id="start-button" type="button" class="btn btn-primary"></button>
+      <a id="menu-link" class="text-link" href="menu.html"></a>
+    </section>
+
+    <!-- 画面2: 質問(3問とも、この箱の中身を入れ替えて使う) -->
+    <section id="screen-question" class="screen" hidden>
+      <p id="progress" class="progress"></p>
+      <h2 id="question-text"></h2>
+      <ul id="check-items" class="check-items" hidden></ul>
+      <div id="choices" class="choices"></div>
+      <button id="back-button" type="button" class="btn btn-secondary">戻る</button>
+    </section>
+
+    <!-- 画面3: 仮の終了画面(段階3で結果画面に置き換える) -->
+    <section id="screen-temp-end" class="screen" hidden>
+      <h2>診断の答えを受け取りました</h2>
+      <p class="lead">結果の表示は、次の段階で作ります。いまは選んだ答えだけを表示しています。</p>
+      <ul id="answer-list" class="answer-list"></ul>
+      <button id="temp-back-button" type="button" class="btn btn-secondary">前の質問に戻る</button>
+      <button id="retry-button" type="button" class="btn btn-primary">もう一度診断する</button>
+      <button id="to-top-button" type="button" class="btn btn-secondary">トップへ戻る</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-text"></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

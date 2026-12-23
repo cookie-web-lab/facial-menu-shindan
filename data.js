@@ -92,6 +92,10 @@ const SALON_DATA = {
   // 画面に出す文章
   // firstTimeNotice の {price} は、メニューの firstTimePrice に置き換わります。
   messages: {
+    topTitle: "フェイシャルメニュー診断",
+    topLead: "3つの質問に答えるだけで、あなたに合うメニューが分かります。",
+    startButton: "診断をはじめる",
+    menuLink: "メニュー一覧を見る",
     consultNotice:
       "お肌や体調に合わせてご案内したいため、ご予約の前にサロンへご相談ください。皮膚科に通院中の方や治療中の方は、先に医師にご確認ください。",
     resultDisclaimer:
