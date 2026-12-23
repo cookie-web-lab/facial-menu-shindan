@@ -1,0 +1,91 @@
+/* 最小限の見た目。スマホの縦画面を基準にしています。段階4で整えます。 */
+
+:root {
+  --green: #3f7a5a;
+  --gold: #b8923a;
+  --text: #222;
+  --bg: #fff;
+  --soft: #f4f8f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.site-header {
+  padding: 24px 16px 8px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+.salon-name {
+  margin: 0;
+  color: var(--green);
+  font-weight: bold;
+}
+
+h1 {
+  margin: 4px 0 12px;
+  font-size: 24px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h2 {
+  margin: 24px 0 12px;
+  padding-left: 10px;
+  font-size: 20px;
+  border-left: 5px solid var(--green);
+}
+
+.card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: var(--soft);
+  border: 1px solid #d5e4da;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--green);
+}
+
+.card-detail {
+  margin: 0 0 6px;
+  font-weight: bold;
+}
+
+.card-note {
+  margin: 4px 0 0;
+}
+
+.site-footer {
+  padding: 16px;
+  text-align: center;
+  border-top: 1px solid #ddd;
+}
+
+.site-footer p {
+  margin: 0;
+}

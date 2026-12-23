@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メニュー一覧 | private esthe salon hiyori</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p id="salon-name" class="salon-name"></p>
+    <h1>メニュー一覧</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>フェイシャルメニュー</h2>
+      <ul id="menu-list" class="card-list"></ul>
+    </section>
+
+    <section>
+      <h2>オプション</h2>
+      <ul id="option-list" class="card-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-text"></p>
+  </footer>
+
+  <!-- data.js(データ)を先に、menu.js(表示する係)を後に読み込む -->
+  <script src="data.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
