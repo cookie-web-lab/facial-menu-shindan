@@ -5,7 +5,7 @@
 
 ## 公開URL
 
-準備中
+[https://facial-menu-shindan-ten.vercel.app/](https://facial-menu-shindan-ten.vercel.app/)
 
 ## 画面
 
